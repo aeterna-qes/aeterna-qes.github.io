@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /test/
+Disallow: /attendance/
+
+Sitemap: https://aeterna-qes.github.io/sitemap.xml
