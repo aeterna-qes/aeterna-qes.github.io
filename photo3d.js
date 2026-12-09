@@ -1,5 +1,7 @@
 (function () {
   if (window.customElements.get('ae-photo-cam')) return;
+  // medals (medals.js); calls made before it loads wait in __aeMedalQ
+  function medal() { var a = [].slice.call(arguments); try { if (window.AeMedal) window.AeMedal[a[0]].apply(null, a.slice(1)); else (window.__aeMedalQ = window.__aeMedalQ || []).push(a); } catch (e) {} }
   var URL3 = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
   var p3; function three() { return p3 || (p3 = import(URL3)); }
   var URLG = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
@@ -1389,7 +1391,7 @@
       var i = +t.slice(1), decoy = t.charAt(0) === 'd', k = decoy ? null : this.W.chairs[i].k;
       var q = decoy ? function () { self._say(L.chairName, L.dq, [[L.leave, end]]); } : function () { self._chairQ(i); };
       var sit = function () { self._say(L.chairName, decoy ? L.ds : L.cs[k], [[L.stand, end], ['?', q, 1]]); };
-      this._say(L.chairName, L.chair, [[L.leave, end], [L.sit, sit], ['?', q, 1]]);
+      this._say(L.chairName, L.chair, [[L.leave, function () { medal('add', 'chair', 10); end(); }], [L.sit, sit], ['?', q, 1]]);
     }
     _chairQ(i) {
       var self = this, L = this.L, f = this.st.f, N = this.chairs.length, had = f.indexOf(i) >= 0;
@@ -1482,7 +1484,7 @@
       if (m.shown) { var pk = clamp((t - R0) / .55, 0, 1), bk = 1 + 2.7 * Math.pow(pk - 1, 3) + 1.7 * Math.pow(pk - 1, 2); this.charis.scale.setScalar(reduce ? 1 : Math.max(.01, bk)); }
       if (t >= R0 + 1.1) {
         this.merge = null; this.charis.scale.setScalar(1);
-        this.st.u = 1; saveSt(this.st); this._challenges(); this._chairCount();
+        this.st.u = 1; saveSt(this.st); medal('give', 'president'); this._challenges(); this._chairCount();
         this._charisTalk(true);
       }
     }
@@ -1747,6 +1749,7 @@
       var dh = this.hour - c.hour; dh = ((dh + 12) % 24 + 24) % 24 - 12;
       var sp = clamp(1 - (dPos - .8) / 8, 0, 1), sa = clamp(1 - (dAng - 3) / 30, 0, 1), st = clamp(1 - (Math.abs(dh) - .25) / 3, 0, 1), ss = this.season === c.season ? 1 : 0;
       var score = Math.round(sp * 35 + sa * 35 + st * 20 + ss * 10);
+      if (!c.bonus && score >= 90) medal('tick', 'album', 'c' + this.ci, 9);
       var H = this.L.hints, worst = [[1 - sp, H.pos], [1 - sa, H.angle], [1 - st, dh > 0 ? H.earlier : H.later], [1 - ss, H.season]].sort(function (a, b) { return b[0] - a[0]; });
       var hints = worst.filter(function (w) { return w[0] > .08; }).slice(0, 2).map(function (w) { return w[1]; });
       var self = this; this._freeze();

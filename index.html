@@ -302,7 +302,7 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 <section style="position:relative;padding:clamp(40px,6vw,76px) clamp(18px,4vw,36px) clamp(28px,4vw,48px);text-align:center;overflow:hidden">
 <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:820px;height:420px;border-radius:50%;background:radial-gradient(ellipse,rgba(251,199,90,.26),rgba(251,199,90,0) 68%);pointer-events:none"></div>
 <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px">
-<h1 style="margin:0;font-family:'Caveat Brush',cursive;font-size:clamp(76px,15vw,176px);line-height:0.96;letter-spacing:0.01em;min-height:1em;color:#ef9c17;filter:drop-shadow(0 3px 10px rgba(216,135,20,.22))"><span style="{{ heroFont }}">Aeterna</span></h1>
+<h1 data-ae-wordmark style="margin:0;font-family:'Caveat Brush',cursive;font-size:clamp(76px,15vw,176px);line-height:0.96;letter-spacing:0.01em;min-height:1em;color:#ef9c17;filter:drop-shadow(0 3px 10px rgba(216,135,20,.22))"><span style="{{ heroFont }}">Aeterna</span></h1>
 <p style="margin:0;font-family:'Inter',sans-serif;font-size:clamp(14px,1.6vw,17px);letter-spacing:0.34em;text-transform:uppercase;color:var(--ae-ink-soft)"><span data-en="">28th Student Union</span><span data-zh="">第28屆學生會</span></p>
 <div style="display:flex;align-items:center;gap:14px;margin-top:6px">
 <span style="display:block;width:clamp(40px,9vw,100px);height:1px;background:linear-gradient(to right,transparent,var(--ae-line))"></span>
@@ -1933,6 +1933,7 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 </div>
 </section>
 </sc-if>
+<x-import component-from-global-scope="ae-medals" from="./medals.js" locale="{{ lang }}" hint-size="100%,74px"></x-import>
 <footer style="background:linear-gradient(180deg,#e2d2fa,#d6c1f7);padding:clamp(28px,4vw,44px) clamp(18px,4vw,36px)">
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
 <span style="font-family:'Caveat Brush',cursive;font-size:26px;color:var(--ae-gold)">Aeterna</span>
@@ -3383,8 +3384,8 @@ class Component extends DCLogic {
       ...this.photoVals(lang),
       updatedEn: '24 Oct 2026',
       updatedZh: '2026年10月24日',
-      lastUpdated: new Date('2026-12-07T00:00:00').toLocaleDateString(lang === 'zh' ? 'zh-HK' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
-      lastUpdated: new Date('2026-12-07T00:00:00').toLocaleDateString(lang === 'zh' ? 'zh-HK' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+      lastUpdated: new Date('2026-12-09T00:00:00').toLocaleDateString(lang === 'zh' ? 'zh-HK' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+      lastUpdated: new Date('2026-12-09T00:00:00').toLocaleDateString(lang === 'zh' ? 'zh-HK' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
       memWrapStyle: { display: 'flex', flexDirection: 'column', gap: 'clamp(20px,3vw,34px)', '--mh': this.state.openH || 'auto' },
       memWrapClass: [
         this.state.photoMode === 'one' ? 'ph-edit1' : this.state.photoMode === 'two' ? 'ph-edit2' : '',

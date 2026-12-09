@@ -1,5 +1,7 @@
 (function () {
   if (window.customElements.get('ae-haunt')) return;
+  // medals (medals.js); calls made before it loads wait in __aeMedalQ
+  function medal() { var a = [].slice.call(arguments); try { if (window.AeMedal) window.AeMedal[a[0]].apply(null, a.slice(1)); else (window.__aeMedalQ = window.__aeMedalQ || []).push(a); } catch (e) {} }
   // 禁區 1031 · WEEPING ANGELS. A 2D pixel-art side-scroller across four school corridors.
   // Walk left and right; the lantern lights a cone in front of you, and whatever is in it is "watched".
   // Draw the symbol above a ghost to banish it. Weeping Angels ignore symbols: they only move while unwatched,
@@ -52,7 +54,7 @@
       levels: ['一樓 · 實驗室走廊', '一樓 · 課室走廊', '二樓', '三樓'],
       bosses: ['實驗體', '走廊糾察', '泣母', '？？？'],
       phase: ['黑暗吞噬光明', '它在召喚……', '黑暗正在剝落 · 畫出最後的封印'],
-      shopName: '小Cha 商店', shopHi: ['歡迎光臨～小Cha 商店！', '魂晶夠唔夠呀？', '小心天使，唔好轉身呀！', '買定離手！', '上面好黑㗎，買多盞燈啦～'],
+      shopName: '小Cha 商店', risN: '小Ris', risS: '我不再是鏡中的幻影。', risA: '……咦？頭先鏡入面嗰個係邊個？', shopHi: ['歡迎光臨～小Cha 商店！', '魂晶夠唔夠呀？', '小心天使，唔好轉身呀！', '買定離手！', '上面好黑㗎，買多盞燈啦～'],
       buy: '購買', maxed: '已滿', go: '出發 →', owned: '擁有',
       upg: {
         lan: ['更亮的燈籠', '注視範圍更闊更遠，天使碎得更快'],
@@ -87,21 +89,21 @@
       rule: 'Remember: your gaze is the only thing that stops them……',
       keys: '← → walk and turn · ↑ search · draw with the mouse or press 1 – 5 · Space weapon · Esc pause',
       keysTouch: '◀ ▶ walk and turn · Search button · draw on the screen · ✦ weapon', rotate: 'Turn your phone sideways to see further',
-      best: 'Best', play: 'Play', hint: 'Watch them. It’s the only way.',
+      best: 'Best', play: 'Play', hint: 'Watch them. It\'s the only way.',
       paused: 'Paused', resume: 'Resume', restart: 'Restart from checkpoint', exit: 'Exit', close: 'Close', pause: 'Pause', back: 'Back',
       over: 'The darkness took you…', retry: 'Retry from checkpoint',
-      score: 'Score', time: 'Time', hearts: 'Hearts left', timeBonus: 'Time bonus', total: 'Total', newBest: 'New best!', gfx: 'Graphics', gfxQ: ['Auto', 'High', 'Medium', 'Low', 'Classic 2D'], achGot: 'Achievement unlocked', peaceHow: 'Free every traveller and boss by talking. Banish none of them, and that includes drawing a traveller’s symbols in the corridor. While the ★ next to your hearts is still there, you can still earn it.', peaceLost: ['Peace Keeper lost: you banished a traveller with its symbols.', 'Peace Keeper lost: you banished a traveller in battle.', 'Peace Keeper lost: you banished a boss.'], peace: ['Peace Keeper', 'You talked every traveller and boss free, and banished none of them.'], shards: 'Shards',
+      score: 'Score', time: 'Time', hearts: 'Hearts left', timeBonus: 'Time bonus', total: 'Total', newBest: 'New best!', gfx: 'Graphics', gfxQ: ['Auto', 'High', 'Medium', 'Low', 'Classic 2D'], achGot: 'Achievement unlocked', peaceHow: 'Free every traveller and boss by talking. Banish none of them, and that includes drawing a traveller\'s symbols in the corridor. While the ★ next to your hearts is still there, you can still earn it.', peaceLost: ['Peace Keeper lost: you banished a traveller with its symbols.', 'Peace Keeper lost: you banished a traveller in battle.', 'Peace Keeper lost: you banished a boss.'], peace: ['Peace Keeper', 'You talked every traveller and boss free, and banished none of them.'], shards: 'Shards',
       search: 'Search', empty: 'Nothing here.', stolen: 'Your evidence was taken!',
       gate: function (n) { return 'Sealed · ' + n + ' more evidence needed'; }, gateOpen: 'The seal breaks',
       exitHint: 'Onward →', tap: 'Tap to continue',
-      tipMove: 'Evidence hides behind the doors. Search them (↑)', tipMoveTouch: 'Evidence hides behind the doors. Walk up to one and tap Search', tipDraw: 'Draw the symbol to banish the ghost', tipGaze: 'Angels only move when you can’t see them. Turn and hold your lantern on it!',
-      tipTension: 'A traveller has hidden in a door, posing as evidence! Shine your lantern on a door before you search it.', possessed: 'A trap! The traveller lunges out', shopThanks: ['Thank you! See you upstairs~', 'Use it well!', 'Remember: keep your eyes on the angels!'], freeze: 'Freeze!', freezeSub: 'Don’t move while the whistle blows',
+      tipMove: 'Evidence hides behind the doors. Search them (↑)', tipMoveTouch: 'Evidence hides behind the doors. Walk up to one and tap Search', tipDraw: 'Draw the symbol to banish the ghost', tipGaze: 'Angels only move when you can\'t see them. Turn and hold your lantern on it!',
+      tipTension: 'A traveller has hidden in a door, posing as evidence! Shine your lantern on a door before you search it.', possessed: 'A trap! The traveller lunges out', shopThanks: ['Thank you! See you upstairs~', 'Use it well!', 'Remember: keep your eyes on the angels!'], freeze: 'Freeze!', freezeSub: 'Don\'t move while the whistle blows',
       lightsOut: 'The lights die…', embers: 'Catch the embers to keep your lantern alight',
       evidence: 'Evidence', clear: 'You freed the zone', thanks: 'Thanks for playing Forbidden Zone 1031',
       levels: ['Floor 1 · Lab wing', 'Floor 1 · Classroom wing', 'Floor 2', 'Floor 3'],
       bosses: ['The Experiment', 'The Hall Monitor', 'The Weeping Mother', '???'],
       phase: ['The darkness eats the light', 'It calls for help…', 'The darkness peels away · draw the last seal'],
-      shopName: 'Little Cha’s shop', shopHi: ['Welcome to Little Cha’s shop!', 'Got enough shards?', 'Careful with the angels. Don’t turn around!', 'No refunds!', 'It’s very dark upstairs. Buy a brighter lantern~'],
+      shopName: 'Little Cha\'s shop', risN: 'Little Ris', risS: 'I\'m no longer the illusion in the mirror.', risA: '…Huh? Who was that in the mirror just now?', shopHi: ['Welcome to Little Cha\'s shop!', 'Got enough shards?', 'Careful with the angels. Don\'t turn around!', 'No refunds!', 'It\'s very dark upstairs. Buy a brighter lantern~'],
       buy: 'Buy', maxed: 'Max', go: 'Set off →', owned: 'Owned',
       upg: {
         lan: ['Brighter lantern', 'A wider, longer gaze. Angels crack faster'],
@@ -112,7 +114,7 @@
         quick: ['Quick search', 'Search for evidence faster']
       },
       speaker: '???', revealLines: ['…', 'Am I… out?', 'Thank you for watching. You never looked away.', 'Come back next Halloween.'],
-      fail: 'This browser can’t run the game.', unknown: 'Not met yet',
+      fail: 'This browser can\'t run the game.', unknown: 'Not met yet',
       danger: 'Danger', trait: 'Trait', ability: 'Ability',
       weapon: 'Choose a weapon', skill: 'Weapon',
       vtip: { t: 'Lost Travellers hate being seen. Catch one in your light and it charges! Turn away from it.', te: 'Echo Traveller: it walks when you walk and stops when you stop. Stand still and draw its symbols.', tb: 'Burdened Travellers hide in doors, posing as evidence. Shine your light on a door before you search it.', gs: 'Shade: invisible outside your light.', gw: 'Wrath: its first symbol keeps changing. Time your drawing!', gt: 'Twins: banish one, then the other within three seconds!' },
@@ -122,11 +124,11 @@
         yoyo: ['Yiu Yiu', 'A close-range weapon. Space (or ✦) throws it and knocks a symbol off the enemy in front; quick hits chain into combos that knock off up to three at once. It stuns travellers and knocks angels back. The cost: one hand is busy, so your light is shorter. In battle: tap in time, and spin it to smash attacks.']
       },
       b: { banish: 'Banish', talk: 'Talk', item: 'Item', free: 'Free', seal: 'Seal', calm: 'Calm',
-        notReady: function (n) { return n + ' isn’t ready to let go yet. Talk to it first.'; }, ready: function (n) { return n + ' is calm now. You can free it.'; },
-        candy: 'Little Cha’s candy', ate: 'You eat the candy. +1 heart.', none: 'Your pockets are empty.', angry: 'It’s angry. Its next attack will be faster.',
+        notReady: function (n) { return n + ' isn\'t ready to let go yet. Talk to it first.'; }, ready: function (n) { return n + ' is calm now. You can free it.'; },
+        candy: 'Little Cha\'s candy', ate: 'You eat the candy. +1 heart.', none: 'Your pockets are empty.', angry: 'It\'s angry. Its next attack will be faster.',
         move: 'Move the flame with the arrow keys or WASD', moveTouch: 'Drag anywhere to move the flame',
         trace: 'Draw the symbol! (or press 1 – 5)', chant: 'Draw the spell in order! (or press 1 – 5)', swing: 'Tap when the yiu yiu reaches the gold! (Space)',
-        shield: 'Shield', spin: 'Spin', beam: 'Your light points the way you move. Statues can’t move while it’s on them.', freeze: 'Don’t move while the whistle blows!',
+        shield: 'Shield', spin: 'Spin', beam: 'Your light points the way you move. Statues can\'t move while it\'s on them.', freeze: 'Don\'t move while the whistle blows!',
         miss: 'Missed.', won: function (n) { return 'You got ◆ ' + n; }, returned: 'It gives back the evidence it took.' }
     }
   };
@@ -138,8 +140,8 @@
       '劇本最後一頁：「當燈再亮起時，天使會帶走那個沒有看著她的人。」', '手寫字條：「黑暗借用了那個人的身體。只要有人一直看著，那人就能回來。」', '一盞熄滅的燈籠，和你手上的一模一樣。'],
     en: ['Lab log, 31 Oct 1985: “Every bulb went out at once. Every compass pointed to the third floor.”', 'A faded notice: “Halloween play, The Weeping Angels. Third floor, 8 pm.”', 'A bottle labelled DO NOT OPEN. The black mist inside is moving.',
       'A class register: one name crossed out and written back, again and again.', 'Props list for the play: “Angel statues ×12. Note: never turn your back on them.”', 'A cast photo. Every face is scratched out except one, looking off-camera.',
-      'A traveller’s note: “We only came to look… the door shut behind us.”', 'School log: “Third floor sealed. No one is to enter.”', 'A ticket. The seat reads: “Back row. Your seat.”',
-      'The last page of the script: “When the lights return, the angel takes whoever wasn’t watching.”', 'A handwritten note: “The darkness borrowed someone’s body. If someone keeps watching, they can come back.”', 'A dead lantern, exactly like yours.']
+      'A traveller\'s note: “We only came to look… the door shut behind us.”', 'School log: “Third floor sealed. No one is to enter.”', 'A ticket. The seat reads: “Back row. Your seat.”',
+      'The last page of the script: “When the lights return, the angel takes whoever wasn\'t watching.”', 'A handwritten note: “The darkness borrowed someone\'s body. If someone keeps watching, they can come back.”', 'A dead lantern, exactly like yours.']
   };
   // Creature files (bestiary). Angels keep their glitched line until you've crumbled one.
   var FILES = [
@@ -188,6 +190,26 @@
     return outline(c, line || INK);
   }
   function up(c, k) { k = k || 2; var o = cnv(c.width * k, c.height * k), x = o.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, o.width, o.height); return o; }
+  // Little Ris, Little Cha's reflection. Her own portrait (A.face.ris) once the art is in; until then Little Cha mirrored in crimson.
+  var RISC = null;
+  function risFrames(A) {
+    if (A.face && A.face.ris) return A.face.ris;
+    var fc = A.face && A.face.cha; if (!fc) return null;
+    if (!RISC || RISC.src !== fc[0]) { var o = cnv(64, 64), x = o.getContext('2d'); x.translate(64, 0); x.scale(-1, 1); x.drawImage(fc[0], 0, 0); RISC = { src: fc[0], f: [tint(o, '#9e1b2f', .55)] }; }
+    return RISC.f;
+  }
+  // glitch = the short flicker (bands of her over Little Cha); otherwise she holds the frame, dt seconds after stepping out
+  function risDraw(g, A, t, glitch, dt) {
+    var rf = risFrames(A), fc = A.face && A.face.cha; if (!rf) return;
+    if (glitch) {
+      if (fc) g.drawImage(fc[0], 0, 0);
+      if (reduce) { g.globalAlpha = .7; g.drawImage(rf[0], 0, 0); g.globalAlpha = 1; return; }
+      for (var y = 0; y < 64;) { var bh = 3 + (Math.random() * 9 | 0); if (Math.random() < .6) g.drawImage(rf[0], 0, y, 64, bh, Math.round((Math.random() - .5) * 6), y, 64, bh); y += bh; }
+      return;
+    }
+    var k = rf.length > 2 ? (dt > 2.9 ? 2 : dt > 1.2 ? 1 : 0) : rf.length > 1 && dt > 1.2 ? 1 : 0;
+    g.drawImage(rf[k], 0, Math.round(reduce ? 0 : Math.sin(t * 1.6) * 1));
+  }
   function tint(c, col, a) { var o = cnv(c.width, c.height), x = o.getContext('2d'); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = a; x.fillStyle = col; x.fillRect(0, 0, o.width, o.height); return o; }
 
   // Student, 16x24 (doubled to 36x52 with the outline). pose: idle, walk, cast.
@@ -844,7 +866,7 @@
       if (this.inv > 0 || this.demo || n <= 0 || this.phase === 'over') return;
       this.shake = .35;
       if (this.ward) { this.ward = 0; this.inv = 1; this._burst(this.px, this.fy - 26, 18, ['#fbc75a', '#fff4dc']); return; }
-      this.hp -= n; this.inv = 1.4;
+      this.hp -= n; this.inv = 1.4; this.dmgN = (this.dmgN || 0) + 1;
       this._burst(this.px, this.fy - 24, 12, ['#f39a4a', '#eceaf6']);
       if (this.hp <= 0) { this.hp = 0; this.overT = this.t; this.phase = 'over'; this.o.onOver && this.o.onOver(); }
     }
@@ -1413,7 +1435,7 @@
         free: '旅客摺好地圖，穿過牆壁，走向巴士站。', banish: '旅客像塵埃一樣散去。' },
       en: { name: 'Perished Traveller', intro: 'A Perished Traveller blocks the corridor.',
         idle: ['The traveller studies a map with no roads on it.', 'It mutters a train time from 1985.', 'Its suitcase is dripping.'],
-        talk: [['Ask where they were going', '“Home… the last bus… I missed it.” It lowers its map.', 55], ['Tell them the door is open now', '“Open…?” It turns toward the stairs, unsure.', 50], ['Hold your lantern up to them', 'The light catches its face. For a moment it looks like a student.', 45], ['Tell it to get lost', '“Lost? I’ve been lost for years.” Its luggage starts to shake.', -25]],
+        talk: [['Ask where they were going', '“Home… the last bus… I missed it.” It lowers its map.', 55], ['Tell them the door is open now', '“Open…?” It turns toward the stairs, unsure.', 50], ['Hold your lantern up to them', 'The light catches its face. For a moment it looks like a student.', 45], ['Tell it to get lost', '“Lost? I\'ve been lost for years.” Its luggage starts to shake.', -25]],
         atk: ['Luggage tags rain down!', 'The map tears into lines!', 'Footsteps close in!'],
         free: 'The traveller folds its map and walks through the wall, toward the bus stop.', banish: 'The traveller scatters like dust.' }
     },
@@ -1425,7 +1447,7 @@
         free: '實驗體縮進一個燒杯裏，安心地嘆了口氣。', banish: '實驗體化成一陣綠色蒸氣。' },
       en: { intro: 'The Experiment oozes up out of the lab sink.',
         idle: ['It bubbles. Something inside is labelled DO NOT OPEN.', 'It smells like burnt Bunsen tubing.', 'It quivers when you look at the jar.'],
-        talk: [['Read the label on its jar', '“SAMPLE 1031. FAILED.” The blob shrinks a little.', 35], ['Tell it it isn’t a failure', 'It wobbles. A bubble pops into a tiny heart.', 40], ['Offer to clean up the lab', 'It gathers its spilled drops back in, embarrassed.', 35], ['Poke it', 'Bad idea. It splits in two, and both halves are angry.', -25]],
+        talk: [['Read the label on its jar', '“SAMPLE 1031. FAILED.” The blob shrinks a little.', 35], ['Tell it it isn\'t a failure', 'It wobbles. A bubble pops into a tiny heart.', 40], ['Offer to clean up the lab', 'It gathers its spilled drops back in, embarrassed.', 35], ['Poke it', 'Bad idea. It splits in two, and both halves are angry.', -25]],
         atk: ['Flasks fly!', 'It bounces off the walls!', 'Bubbles rise from the floor!'],
         free: 'The Experiment settles into a beaker and sighs, relieved.', banish: 'The Experiment evaporates in a puff of green steam.' }
     },
@@ -1478,7 +1500,7 @@
       idle: [['There is nothing under the hood but breathing darkness.', 'Your lantern grows dimmer.', 'It is whispering numbers… one, two, three…'],
         ['Everything in the corridors answers its call.', 'The traveller, the Experiment, the whistle and the lullaby, all at once.'],
         ['The edges of the cloak are peeling away.', 'Under the darkness, someone is shaking.']],
-      talk: [['Ask who it is', '“I… forgot. The darkness took my name too.”', 35], ['Tell it everyone is waiting', 'A small sob comes from under the hood.', 35], ['Keep watching. Don’t look away.', 'The darkness shrinks back, as if it hates being seen.', 40], ['Blow out your lantern', 'The room goes pitch black. The darkness laughs.', -1]],
+      talk: [['Ask who it is', '“I… forgot. The darkness took my name too.”', 35], ['Tell it everyone is waiting', 'A small sob comes from under the hood.', 35], ['Keep watching. Don\'t look away.', 'The darkness shrinks back, as if it hates being seen.', 40], ['Blow out your lantern', 'The room goes pitch black. The darkness laughs.', -1]],
       atk: [['Wisps close in!', 'The darkness eats the light!'], ['It calls on everything in the corridors!', 'Familiar attacks return!'], ['Shadows cut across the room!', 'The darkness spins apart!', 'The darkness is peeling away!']],
       phaseUp: ['The first seal breaks. The darkness calls for help…', 'The second seal breaks. The cloak starts to peel away…'],
       done: 'The last seal breaks. The darkness lifts, and under the cloak someone is trembling.',
@@ -2175,7 +2197,7 @@
         el('span', 'align-self:flex-end;font-size:11px;color:#8c7fae', L.tap + ' ▸')]);
       d.style.display = 'flex'; this._type(rt, L.revealLines[this.li]);
     }
-    _reveal() { save('ae-holo-gold', '1'); try { window.dispatchEvent(new Event('ae-gold')); } catch (e) {} if (this.mode === 'closed') return; this.mode = 'talk'; this._controls(false); this.li = -1; this._next(); }
+    _reveal() { save('ae-holo-gold', '1'); medal('give', 'freed'); try { window.dispatchEvent(new Event('ae-gold')); } catch (e) {} if (this.mode === 'closed') return; this.mode = 'talk'; this._controls(false); this.li = -1; this._next(); }
     // Little Cha's shop, between corridors.
     _levelDone() {
       if (this.mode === 'closed') return;
@@ -2187,14 +2209,22 @@
       var self = this, L = this.L, r = this.h.run;
       var head = el('div', 'display:flex;align-items:center;gap:14px;text-align:left');
       var pc = cnv(64, 64); pc.style.cssText = 'width:96px;height:96px;image-rendering:pixelated;flex:none;background:#1a1230;box-shadow:0 0 0 3px #5a3f96';
-      var t0 = -1;
-      this._menuAnim = function (t) { if (t0 < 0) t0 = t; var g = pc.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, 64, 64); var A = art(), fc = A.face && A.face.cha;
+      var t0 = -1, ris = this._ris || (this._ris = {}), hName, hSay;
+      ris.on = 0; ris.g = false; ris.gs = 0;
+      this._menuAnim = function (t) { if (t0 < 0) { t0 = t; if (!ris.next || ris.next < t) ris.next = t + 3 + Math.random() * 4; } var g = pc.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, 64, 64); var A = art(), fc = A.face && A.face.cha;
+        // the flicker starts on the first frame past ris.next, so slow frames can't skip it
+        ris.t = t; if (!ris.on) { if (!ris.gs && t >= ris.next) ris.gs = t; if (ris.gs && t >= ris.gs + .7) { ris.gs = 0; ris.next = t + 6 + Math.random() * 6; } }
+        ris.g = !ris.on && !!ris.gs;
+        if (ris.on && t > ris.on) { ris.on = 0; ris.next = t + 9 + Math.random() * 6; hName.textContent = L.shopName; hName.style.color = '#fbc75a'; hSay.textContent = '「' + L.risA + '」'; pc.style.boxShadow = '0 0 0 3px #5a3f96'; }
+        if (ris.g || ris.on) { risDraw(g, A, t, ris.g, ris.on ? t - (ris.on - 3.4) : 0); return; }
         if (fc) { var k = bought && t - t0 < 1.6 ? 1 : 0; g.drawImage(fc[k], 0, Math.round(reduce ? 0 : Math.sin(t * 2.4) * 1)); }
         else { var fr = A.cha.idle; g.drawImage(fr[reduce ? 0 : (t * 2 | 0) % fr.length], 16, 22, 32, 40); } };
       head.appendChild(pc);
       var hx = el('div', 'display:flex;flex-direction:column;gap:6px');
-      hx.appendChild(el('b', 'font-family:' + PIX + ';font-size:22px;font-weight:400;color:#fbc75a', L.shopName));
-      hx.appendChild(el('span', 'font-size:14px;line-height:1.6;color:#efe8ff', '「' + say + '」'));
+      hName = hx.appendChild(el('b', 'font-family:' + PIX + ';font-size:22px;font-weight:400;color:#fbc75a', L.shopName));
+      hSay = hx.appendChild(el('span', 'font-size:14px;line-height:1.6;color:#efe8ff', '「' + say + '」'));
+      // no pointer cursor on the portrait: she is a secret
+      pc.addEventListener('pointerdown', function () { if (!ris.g || ris.on) return; ris.on = ris.t + 3.4; ris.g = false; ris.gs = 0; hName.textContent = L.risN; hName.style.color = '#ef5d74'; hSay.textContent = '「' + L.risS + '」'; pc.style.boxShadow = '0 0 0 3px #9e1b2f'; medal('give', 'ris'); });
       head.appendChild(hx);
       var wallet = el('div', 'font-size:14px;color:#cdb6f2;font-variant-numeric:tabular-nums', L.shards + ' ◆ ' + r.shards);
       var list = el('div', 'display:flex;flex-direction:column;gap:8px;width:100%');
@@ -2221,7 +2251,7 @@
       try { localStorage.removeItem(SAVE); } catch (e) {}
       var peace = r.peace !== false, ach = null;
       if (peace) {
-        save('ae1031-ach', JSON.stringify({ peace: 1 }));
+        save('ae1031-ach', JSON.stringify({ peace: 1 })); medal('give', 'peace');
         ach = el('div', 'display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:left;background:#1a1230;box-shadow:inset 0 0 0 3px #fbc75a;' + PXC);
         var ai = uiIcon('free') || aIcon('free'); ai.style.cssText = 'width:32px;height:32px;image-rendering:pixelated;flex:none'; if (ai.className === 'ic2') ai.querySelector('.ic0').style.display = 'none', ai.querySelector('.ic1').style.display = 'block';
         var at = el('div', 'display:flex;flex-direction:column;gap:2px');
@@ -2245,6 +2275,7 @@
       if (this.mode !== 'play') return;
       var self = this, L = this.L; this.mode = 'battle'; this._controls(false); this.pts = null; this.drag = null; this.h.trail = [];
       this.bk = { l: 0, r: 0, u: 0, d: 0 }; this.dmv = { x: 0, y: 0 }; this.tip.style.opacity = 0; this.bn.style.opacity = 0;
+      this._bD0 = this.h.dmgN || 0;
       this.bt = new Battle(this.h, k, e); this.bT = k === 't' && BTV[e.v] ? Object.assign({}, BT.t[this.loc], BTV[e.v][this.loc]) : BT[k][this.loc];
       this.bt.onStart = function () { self.bui.style.display = 'none'; self._bSpecial(true); };
       this.bact.innerHTML = ''; this.bA = {};
@@ -2357,6 +2388,7 @@
     _bWin(how) {
       var self = this, b = this.bt, h = this.h, L = this.L, back = b.k === 't' && how === 'free' && h.lost.length > 0, l = b.lay();
       var n = b.k === 't' ? (how === 'free' ? 5 : DEF.t.sh) : b.k === 'F' ? 25 : 15 + (how === 'free' ? 10 : 0);
+      if (b.k !== 't' && (h.dmgN || 0) === this._bD0) medal('give', 'untouchable');
       b.st = 'won'; b.t = 0; b.burst(l.W / 2 - l.bx, l.ey - 30 - l.by, 40, how === 'free' ? ['#fff4dc', '#fbc75a', '#efe8ff'] : ['#efe8ff', '#cdb6f2', '#5a3f96']);
       this._bSay([this.bT[how]].concat(back ? [L.b.returned] : [], [L.b.won(n)]), function () { var e = b.e, k = b.k; self._bHide(); self.bt = null; self.mode = 'play'; self._controls(k !== 'F'); h.endBattle(k, e, how); });
     }

@@ -1,5 +1,7 @@
 (function () {
   if (window.customElements.get('ae-cube')) return;
+  // medals (medals.js); calls made before it loads wait in __aeMedalQ
+  function medal() { var a = [].slice.call(arguments); try { if (window.AeMedal) window.AeMedal[a[0]].apply(null, a.slice(1)); else (window.__aeMedalQ = window.__aeMedalQ || []).push(a); } catch (e) {} }
   var URL3 = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
   var URLG = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
   var p3; function three() { return p3 || (p3 = import(URL3)); }
@@ -303,7 +305,8 @@
       var user = this.cur.user; this.cur = null; this._dirty = true;
       if (user && this.mode === 'play') {
         this.moves++;
-        if (this._solved()) this.solvedAt = performance.now();
+        if (this._solved()) { this.solvedAt = performance.now(); if (this.t0 && this.solvedAt - this.t0 < 180000) medal('give', 'speedcube'); }
+        else if (this.moves === 300) medal('give', 'chaos');
         this._hud();
       }
     }
